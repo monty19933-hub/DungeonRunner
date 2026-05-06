@@ -15,6 +15,12 @@ namespace DungeonRunner.Editor
         private const string ScenePath = "Assets/Scenes/Prototype_Run.unity";
         private const string SegmentFolder = "Assets/Prefabs/EarthSegments";
 
+        [MenuItem("DungeonRunner/Open Prototype Scene")]
+        public static void OpenPrototypeScene()
+        {
+            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        }
+
         [MenuItem("DungeonRunner/Build Prototype Scene")]
         public static void Build()
         {
