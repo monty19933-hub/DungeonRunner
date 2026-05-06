@@ -8,6 +8,7 @@ namespace DungeonRunner.UI
     {
         [SerializeField] private Text scoreText;
         [SerializeField] private Text distanceText;
+        [SerializeField] private Text dataSamplesText;
         [SerializeField] private GameObject gameOverPanel;
 
         private void OnEnable()
@@ -19,6 +20,7 @@ namespace DungeonRunner.UI
 
             GameSession.Instance.ScoreChanged += HandleScoreChanged;
             GameSession.Instance.DistanceChanged += HandleDistanceChanged;
+            GameSession.Instance.DataCollected += HandleDataCollected;
             GameSession.Instance.StateChanged += HandleStateChanged;
         }
 
@@ -31,6 +33,7 @@ namespace DungeonRunner.UI
 
             GameSession.Instance.ScoreChanged -= HandleScoreChanged;
             GameSession.Instance.DistanceChanged -= HandleDistanceChanged;
+            GameSession.Instance.DataCollected -= HandleDataCollected;
             GameSession.Instance.StateChanged -= HandleStateChanged;
         }
 
@@ -50,6 +53,14 @@ namespace DungeonRunner.UI
             }
         }
 
+        private void HandleDataCollected(DataCategory category, int amount)
+        {
+            if (dataSamplesText != null && GameSession.Instance != null)
+            {
+                dataSamplesText.text = GameSession.Instance.DataSamples.ToString("000");
+            }
+        }
+
         private void HandleStateChanged(GameState state)
         {
             if (gameOverPanel != null)
@@ -59,4 +70,3 @@ namespace DungeonRunner.UI
         }
     }
 }
-

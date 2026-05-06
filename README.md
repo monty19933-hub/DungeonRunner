@@ -1,12 +1,14 @@
 # DungeonRunner
 
-DungeonRunner is a mobile-first dungeon runner for Android and iOS built with Unity.
+DungeonRunner is a mobile-first endless runner for Android and iOS built with Unity.
+
+The game stars a Martian scout sprinting through different parts of planet Earth, collecting as much data as possible before returning home.
 
 ## Current Direction
 
-- Fast lane-based dungeon running with swipe controls.
+- Fast lane-based running with swipe controls.
 - Short, replayable runs with escalating speed and score pressure.
-- Modular dungeon segments so new rooms, traps, pickups, and themes can be added quickly.
+- Modular Earth biome segments so new regions, hazards, samples, and themes can be added quickly.
 - Android builds directly from Windows; iOS builds will use a Mac or cloud Mac later for signing and App Store packaging.
 - AI-generated bitmap assets are preferred for custom characters, tiles, props, icons, splash art, and UI textures.
 
@@ -25,11 +27,14 @@ DungeonRunner is a mobile-first dungeon runner for Android and iOS built with Un
 
 The first milestone is a simple vertical slice:
 
-- Player runs forward automatically.
+- Martian scout runs forward automatically.
 - Swipe left/right changes lanes.
 - Swipe up jumps.
 - Swipe down slides.
-- Dungeon segments spawn ahead and despawn behind.
-- Coins increase score.
+- Earth biome segments spawn ahead and despawn behind.
+- Data samples increase score.
 - Hazards end the run.
 
+## Originality Note
+
+This project can use other mobile runners as broad genre references, but it should not copy another game's assets, code, branding, characters, level layouts, or exact presentation. The playable identity here is original: a Martian field mission across Earth.

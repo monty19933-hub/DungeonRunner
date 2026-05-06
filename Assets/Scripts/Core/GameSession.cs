@@ -8,7 +8,7 @@ namespace DungeonRunner.Core
         public static GameSession Instance { get; private set; }
 
         [Header("Scoring")]
-        [SerializeField] private int pointsPerCoin = 10;
+        [SerializeField] private int pointsPerDataSample = 10;
         [SerializeField] private float distanceScoreMultiplier = 1f;
 
         [Header("Difficulty")]
@@ -17,10 +17,11 @@ namespace DungeonRunner.Core
         public event Action<GameState> StateChanged;
         public event Action<int> ScoreChanged;
         public event Action<float> DistanceChanged;
+        public event Action<DataCategory, int> DataCollected;
 
         public GameState State { get; private set; } = GameState.Ready;
         public int Score { get; private set; }
-        public int Coins { get; private set; }
+        public int DataSamples { get; private set; }
         public float Distance { get; private set; }
 
         private float startingZ;
@@ -60,22 +61,23 @@ namespace DungeonRunner.Core
         public void StartRun()
         {
             Score = 0;
-            Coins = 0;
+            DataSamples = 0;
             Distance = 0f;
             SetState(GameState.Running);
             ScoreChanged?.Invoke(Score);
             DistanceChanged?.Invoke(Distance);
         }
 
-        public void AddCoins(int amount)
+        public void AddDataSamples(int amount, DataCategory category)
         {
             if (amount <= 0)
             {
                 return;
             }
 
-            Coins += amount;
-            Score += amount * pointsPerCoin;
+            DataSamples += amount;
+            Score += amount * pointsPerDataSample;
+            DataCollected?.Invoke(category, amount);
             ScoreChanged?.Invoke(Score);
         }
 
@@ -119,4 +121,3 @@ namespace DungeonRunner.Core
         }
     }
 }
-
