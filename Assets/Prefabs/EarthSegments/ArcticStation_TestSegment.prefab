@@ -517,7 +517,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DungeonRunner.World.EarthSegment
   length: 24
-  biome: 2
+  biome: 3
 --- !u!1 &7983085740804667717
 GameObject:
   m_ObjectHideFlags: 0

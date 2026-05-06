@@ -6,9 +6,18 @@ namespace DungeonRunner.World
     {
         [SerializeField] private float length = 18f;
         [SerializeField] private EarthBiome biome = EarthBiome.CityNight;
+        [SerializeField] private bool buildSetDressing = true;
 
         public float Length => Mathf.Max(1f, length);
         public EarthBiome Biome => biome;
+
+        private void Awake()
+        {
+            if (buildSetDressing && GetComponent<EarthSegmentSetDressing>() == null)
+            {
+                gameObject.AddComponent<EarthSegmentSetDressing>();
+            }
+        }
 
         private void OnDrawGizmosSelected()
         {
@@ -18,4 +27,3 @@ namespace DungeonRunner.World
         }
     }
 }
-

@@ -27,6 +27,7 @@ The more data you collect, the better Mars understands Earth.
 ## Earth Regions
 
 - **City Night**: traffic cones, crosswalk barriers, delivery bots, neon signs, camera drones.
+- **Ocean Underwater**: seaweed, starfish, coral, swimming fish, blue-green water volume.
 - **Rainforest**: vines, mud slides, fallen trees, ancient ruins, rare plant samples.
 - **Arctic Station**: ice cracks, snow gusts, research crates, aurora data.
 - **Desert Highway**: tumbleweed, heat shimmer, satellite dishes, fossil samples.

@@ -41,6 +41,7 @@ namespace DungeonRunner.Editor
             var segmentPrefabs = new[]
             {
                 CreateSegmentPrefab("CityNight_TestSegment", EarthBiome.CityNight, new Color(0.11f, 0.12f, 0.18f), DataCategory.Technology),
+                CreateSegmentPrefab("OceanUnderwater_TestSegment", EarthBiome.OceanUnderwater, new Color(0.03f, 0.28f, 0.36f), DataCategory.Water),
                 CreateSegmentPrefab("Rainforest_TestSegment", EarthBiome.Rainforest, new Color(0.08f, 0.28f, 0.14f), DataCategory.Biology),
                 CreateSegmentPrefab("ArcticStation_TestSegment", EarthBiome.ArcticStation, new Color(0.55f, 0.78f, 0.9f), DataCategory.Weather)
             };
