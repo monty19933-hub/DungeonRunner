@@ -8,6 +8,7 @@ namespace DungeonRunner.World
         [SerializeField] private Transform player;
         [SerializeField] private EarthSegment[] segmentPrefabs;
         [SerializeField] private int initialSegments = 6;
+        [SerializeField] private float initialSpawnZ = -12f;
         [SerializeField] private float despawnBehindDistance = 28f;
         [SerializeField] private int maxSameBiomeStreak = 3;
 
@@ -24,6 +25,8 @@ namespace DungeonRunner.World
                 enabled = false;
                 return;
             }
+
+            nextSpawnZ = initialSpawnZ;
 
             for (var i = 0; i < initialSegments; i++)
             {
@@ -93,4 +96,3 @@ namespace DungeonRunner.World
         }
     }
 }
-

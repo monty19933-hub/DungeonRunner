@@ -168,7 +168,8 @@ namespace DungeonRunner.Player
 
             slideTimer = slideDuration;
             controller.height = standingHeight * slideHeightMultiplier;
-            controller.center = standingCenter * slideHeightMultiplier;
+            var heightDelta = standingHeight - controller.height;
+            controller.center = standingCenter - Vector3.up * (heightDelta * 0.5f);
         }
 
         private void UpdateSlide()
@@ -189,4 +190,3 @@ namespace DungeonRunner.Player
         }
     }
 }
-

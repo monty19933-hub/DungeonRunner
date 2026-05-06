@@ -48,6 +48,7 @@ namespace DungeonRunner.Editor
             var spawnerObject = new GameObject("Earth Segment Spawner");
             var spawner = spawnerObject.AddComponent<EarthSegmentSpawner>();
             SetSerializedValue(spawner, "player", player.transform);
+            SetSerializedValue(spawner, "initialSpawnZ", -12f);
             SetSerializedArray(spawner, "segmentPrefabs", segmentPrefabs);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -67,7 +68,7 @@ namespace DungeonRunner.Editor
             var player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             player.name = "Martian Scout Prototype";
             player.tag = "Player";
-            player.transform.position = new Vector3(0f, 1f, -4f);
+            player.transform.position = new Vector3(0f, 1f, 2f);
 
             var renderer = player.GetComponent<Renderer>();
             renderer.sharedMaterial = CreateMaterial("Prototype_Martian_Green", new Color(0.28f, 0.85f, 0.42f));
@@ -78,7 +79,7 @@ namespace DungeonRunner.Editor
             var controller = player.AddComponent<CharacterController>();
             controller.height = 2f;
             controller.radius = 0.45f;
-            controller.center = Vector3.up;
+            controller.center = Vector3.zero;
 
             player.AddComponent<RunnerController>();
             return player;
